@@ -1,0 +1,28 @@
+{
+    "name": "Get Current Session",
+    "code": "get-current-session",
+    "request": {
+        "method": "GET",
+        "url": "${directory}/sessions/current",
+        "headers": {
+            "Content-Type": "application/json",
+            "x-tenant-code": "{{context.tenant.code}}",
+            "x-access-token": "{{context.session.token}}"
+        }
+    },
+    "validations": [
+        {
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            }
+        }
+    ]
+}
